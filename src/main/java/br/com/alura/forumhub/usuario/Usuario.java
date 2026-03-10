@@ -16,7 +16,7 @@ import java.util.List;
 @Table(name = "usuarios")
 @Getter
 @Setter
-public class User implements UserDetails {
+public class Usuario implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
