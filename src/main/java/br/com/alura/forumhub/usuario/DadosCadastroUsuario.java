@@ -1,4 +1,8 @@
 package br.com.alura.forumhub.usuario;
 
-public class DadosCadastroUsuario {
-}
+import jakarta.validation.constraints.NotBlank;
+
+public record DadosCadastroUsuario(
+        @NotBlank String login,
+        @NotBlank String senha
+) {}

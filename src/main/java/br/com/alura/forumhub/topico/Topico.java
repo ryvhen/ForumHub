@@ -1,7 +1,7 @@
 package br.com.alura.forumhub.topico;
 
 import br.com.alura.forumhub.curso.Cursos;
-import br.com.alura.forumhub.user.User;
+import br.com.alura.forumhub.usuario.Usuario;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
@@ -9,7 +9,6 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-
 
 @Entity
 @Getter
@@ -38,18 +37,33 @@ public class Topico {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "autor_id")
-    private User autor;
+    private Usuario autor;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Cursos curso;
 
-    public Topico(DadosCadastroTopico dados) {
+    public Topico(DadosCadastroTopico dados, Usuario autor) {
         this.titulo = dados.titulo();
         this.mensagem = dados.mensagem();
-        //this.autor = autor;
+        this.autor = autor;
         this.curso = dados.curso();
         this.status = Status.ABERTO;
         this.dataCriacao = LocalDateTime.now();
+    }
+
+    public void atualizar(DadosAtualizacaoTopico dados) {
+        if (dados.titulo() != null && !dados.titulo().isBlank()) {
+            this.titulo = dados.titulo();
+        }
+        if (dados.mensagem() != null && !dados.mensagem().isBlank()) {
+            this.mensagem = dados.mensagem();
+        }
+        if (dados.curso() != null) {
+            this.curso = dados.curso();
+        }
+        if (dados.status() != null) {
+            this.status = dados.status();
+        }
     }
 }

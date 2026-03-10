@@ -1,4 +1,10 @@
 package br.com.alura.forumhub.topico;
 
-public record DadosAtualizacaoTopico() {
-}
+import br.com.alura.forumhub.curso.Cursos;
+
+public record DadosAtualizacaoTopico(
+        String titulo,
+        String mensagem,
+        Cursos curso,
+        Status status
+) {}

@@ -1,15 +1,13 @@
 package br.com.alura.forumhub.topico;
 
 import br.com.alura.forumhub.curso.Cursos;
-import br.com.alura.forumhub.user.User;
-
 import java.time.LocalDateTime;
 
 public record DadosDetalhamentoTopico(
         Long id,
         String titulo,
         String mensagem,
-        User autor,
+        String autor,
         Cursos curso,
         Status status,
         LocalDateTime dataCriacao
@@ -19,7 +17,7 @@ public record DadosDetalhamentoTopico(
                 topico.getId(),
                 topico.getTitulo(),
                 topico.getMensagem(),
-                topico.getAutor(),
+                topico.getAutor() != null ? topico.getAutor().getLogin() : null,
                 topico.getCurso(),
                 topico.getStatus(),
                 topico.getDataCriacao()
